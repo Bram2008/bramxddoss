@@ -1,299 +1,137 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>DDoS Control Panel — GPTX 13D</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #0a0a0a;
-            color: #00ff41;
-            font-family: 'Courier New', monospace;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .container {
-            max-width: 700px;
-            width: 100%;
-            border: 2px solid #00ff41;
-            padding: 30px;
-            border-radius: 10px;
-            background: #0d0d0d;
-            box-shadow: 0 0 50px rgba(0,255,65,0.1);
-        }
-        h1 {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 5px;
-            text-shadow: 0 0 20px #00ff41;
-        }
-        .subtitle {
-            text-align: center;
-            color: #666;
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-        .url-display {
-            background: #111;
-            padding: 10px;
-            border: 1px solid #333;
-            border-radius: 5px;
-            color: #88ff88;
-            font-size: 11px;
-            word-break: break-all;
-            margin: 15px 0;
-        }
-        input, select, button {
-            width: 100%;
-            padding: 12px;
-            margin: 6px 0;
-            background: #1a1a1a;
-            border: 1px solid #00ff41;
-            color: #00ff41;
-            font-family: 'Courier New', monospace;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        input:focus, select:focus {
-            outline: none;
-            box-shadow: 0 0 20px rgba(0,255,65,0.2);
-        }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin: 10px 0;
-        }
-        .btn-group button {
-            flex: 1;
-        }
-        .btn-attack {
-            background: #00ff41;
-            color: #000;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .btn-attack:hover {
-            box-shadow: 0 0 30px #00ff41;
-            transform: scale(1.02);
-        }
-        .btn-stop {
-            background: #ff4444;
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .btn-stop:hover {
-            box-shadow: 0 0 30px #ff4444;
-        }
-        .status {
-            background: #000;
-            padding: 15px;
-            border: 1px solid #00ff41;
-            margin: 15px 0;
-            min-height: 120px;
-            max-height: 300px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            font-size: 12px;
-            border-radius: 5px;
-            font-family: 'Courier New', monospace;
-            line-height: 1.6;
-        }
-        .status::-webkit-scrollbar {
-            width: 5px;
-        }
-        .status::-webkit-scrollbar-track {
-            background: #111;
-        }
-        .status::-webkit-scrollbar-thumb {
-            background: #00ff41;
-            border-radius: 5px;
-        }
-        .warning {
-            color: #ffaa00;
-            font-size: 11px;
-            text-align: center;
-            margin-top: 15px;
-            border-top: 1px solid #222;
-            padding-top: 15px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
-            margin: 10px 0;
-        }
-        .stat-box {
-            background: #000;
-            padding: 10px;
-            text-align: center;
-            border: 1px solid #00ff41;
-            border-radius: 5px;
-        }
-        .stat-box .number {
-            font-size: 22px;
-            font-weight: bold;
-            display: block;
-        }
-        .stat-box .label {
-            font-size: 10px;
-            color: #666;
-        }
-        .row {
-            display: flex;
-            gap: 10px;
-        }
-        .row > * {
-            flex: 1;
-        }
-        @media (max-width: 600px) {
-            .row { flex-direction: column; }
-            .btn-group { flex-direction: column; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAM - DDoS</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+  body{background:#000;color:#ff2a2a;min-height:100vh;padding:15px}
+  h1{text-align:center;font-size:22px;letter-spacing:3px;margin:10px 0 2px;text-shadow:0 0 15px red}
+  p.sub{text-align:center;color:#888;font-size:11px;margin-bottom:15px}
+  .box{border:1px solid #ff0000;background:#0a0000;padding:15px;max-width:600px;margin:0 auto;box-shadow:0 0 25px #ff000055}
+  label{font-size:12px;color:#fff}
+  input{width:100%;background:#000;border:1px solid #ff0000;color:#00ff41;padding:12px;margin:8px 0 12px;font-size:14px;outline:none}
+  input::placeholder{color:#555}
+  .row{display:flex;gap:10px}
+  .row div{flex:1}
+  select{width:100%;background:#000;border:1px solid #ff0000;color:#fff;padding:10px}
+  button{width:100%;background:#ff0000;color:#fff;border:none;padding:13px;font-weight:bold;letter-spacing:2px;cursor:pointer;font-size:15px;margin-top:5px}
+  button:active{transform:scale(0.98)}
+  button:disabled{background:#550000;color:#888}
+  #terminal{display:none;margin-top:15px;background:#000;border:1px solid #ff0000;height:280px;overflow:hidden;padding:10px;font-size:12px;line-height:1.6}
+  #bar-bg{background:#220000;height:20px;border:1px solid #ff0000;margin-top:10px;display:none}
+  #bar{height:100%;width:0%;background:repeating-linear-gradient(45deg,#ff0000,#ff0000 10px,#7a0000 10px,#7a0000 20px)}
+  #stats{display:none;justify-content:space-between;font-size:11px;margin-top:8px;color:#fff}
+  .green{color:#00ff41}.white{color:#fff}.yellow{color:#ffcc00}.red{color:#ff2a2a}
+  #warning{display:none;text-align:center;background:#ff0000;color:#fff;padding:6px;font-weight:bold;animation:blink .6s infinite;font-size:12px;margin-top:10px}
+  @keyframes blink{50%{opacity:0}}
+  .glitch{animation:shake .1s infinite}
+  @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(2px)}50%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+</style>
 </head>
 <body>
-<div class="container">
-    <h1>🐍 DDoS CONTROL v3.0</h1>
-    <div class="subtitle">Powered by Vercel Edge Network + GitHub</div>
-    
-    <div class="url-display" id="baseUrl">
-        🚀 Vercel URL: https://your-app.vercel.app
+
+<h1>💀 BRAM DDOS 💀</h1>
+<p class="sub">KAMU AKAN MERASAKAN APA YANG AKU RASAKAN</p>
+
+<div class="box">
+  <label>TARGET WEBSITE / IP</label>
+  <input id="target" placeholder="contoh: https://contoh.com atau 185.123.45.67" value="">
+  
+  <div class="row">
+    <div>
+      <label>METODE</label>
+      <select id="method">
+        <option>HTTP FLOOD</option>
+        <option>UDP FLOOD</option>
+        <option>SYN FLOOD</option>
+        <option>SLOWLORIS</option>
+      </select>
     </div>
-    
-    <input type="text" id="target" placeholder="Target URL (https://example.com)" value="http://example.com">
-    
-    <div class="row">
-        <select id="method">
-            <option value="get">GET Flood</option>
-            <option value="post">POST Flood</option>
-            <option value="mixed">Mixed Attack</option>
-        </select>
-        <input type="number" id="duration" placeholder="Duration (s)" value="30" min="5" max="60">
-        <input type="number" id="threads" placeholder="Threads" value="20" min="5" max="50">
+    <div>
+      <label>DURASI (DETIK)</label>
+      <select id="durasi">
+        <option>30</option>
+        <option>60</option>
+        <option>120</option>
+        <option>300</option>
+      </select>
     </div>
-    
-    <div class="stats-grid">
-        <div class="stat-box">
-            <span class="number" id="statRequests">0</span>
-            <span class="label">Requests</span>
-        </div>
-        <div class="stat-box">
-            <span class="number" id="statSuccess">0</span>
-            <span class="label">Success</span>
-        </div>
-        <div class="stat-box">
-            <span class="number" id="statFailed">0</span>
-            <span class="label">Failed</span>
-        </div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div>
+      <label>THREADS</label>
+      <select id="threads"><option>500</option><option>1000</option><option>5000</option><option>10000</option></select>
     </div>
-    
-    <div class="btn-group">
-        <button class="btn-attack" onclick="startAttack()">⚡ LAUNCH ATTACK</button>
-        <button class="btn-stop" onclick="stopAttack()">✖ STOP</button>
+    <div>
+      <label>PORT</label>
+      <select id="port"><option>80</option><option>443</option><option>8080</option></select>
     </div>
-    
-    <div class="status" id="statusLog">
-[SYSTEM] Ready. Enter target and launch attack.
-[INFO] Vercel edge network will execute the attack.
-    </div>
-    
-    <div class="warning">
-        ⚠️ For educational & testing purposes only. Vercel has 60s execution limit.
-    </div>
+  </div>
+
+  <button id="btn" onclick="start()">▶ START ATTACK</button>
+  <button id="stopBtn" onclick="stopAttack()" style="display:none;background:#222;border:1px solid red">■ STOP</button>
+
+  <div id="warning">⚠ ATTACK RUNNING - TARGET OVERLOAD ⚠</div>
+  <div id="terminal"></div>
+  <div id="bar-bg"><div id="bar"></div></div>
+  <div id="stats"><span id="pct">0%</span><span id="pps">0 PACKETS/S</span><span id="timer">0s</span></div>
 </div>
 
 <script>
-let attackRunning = false;
-let statusInterval = null;
-let currentStats = { requests: 0, success: 0, failed: 0 };
-
-function updateStats(data) {
-    if (data) {
-        currentStats.requests = data.requests || 0;
-        currentStats.success = data.success || 0;
-        currentStats.failed = data.failed || 0;
+let interval, progress=0, sec=0, running=false;
+function start(){
+  let t = document.getElementById('target').value.trim();
+  if(!t){ alert('Isi dulu web targetnya!'); return; }
+  // bersihin, cuma buat tampilan
+  if(t.length > 35) t = t.slice(0,35)+'...';
+  running = true; progress=0; sec=0;
+  document.getElementById('terminal').style.display='block';
+  document.getElementById('bar-bg').style.display='block';
+  document.getElementById('stats').style.display='flex';
+  document.getElementById('warning').style.display='block';
+  document.getElementById('btn').style.display='none';
+  document.getElementById('stopBtn').style.display='block';
+  document.getElementById('terminal').innerHTML = `<div class="green">[+] Target locked: <b>${t}</b></div><div class="white">[*] Method: ${document.getElementById('method').value} | Port: ${document.getElementById('port').value} | Threads: ${document.getElementById('threads').value}</div>`;
+  
+  interval = setInterval(()=>{
+    if(!running) return;
+    sec++;
+    const term = document.getElementById('terminal');
+    const ip = ()=>`${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+    const logs = [
+      `<span class="yellow">[!] Flooding ${t} from ${ip()} - ${Math.floor(Math.random()*80000+20000)} pps</span>`,
+      `<span class="red">[!] Port ${document.getElementById('port').value} TIMEOUT - latency ${Math.floor(Math.random()*900+100)}ms</span>`,
+      `<span class="green">[+] Bot #${Math.floor(Math.random()*9999)} connected - ${ip()}</span>`,
+      `<span class="white">[*] Bypassing Cloudflare ... <span class="green">BYPASSED</span></span>`,
+      `<span class="yellow">[!] Server CPU: ${Math.floor(Math.random()*30+70)}% - OVERLOAD</span>`,
+      `<span class="red">[!] ${t} is not responding...</span>`,
+    ];
+    const d=document.createElement('div'); d.innerHTML=logs[Math.floor(Math.random()*logs.length)];
+    term.appendChild(d);
+    if(term.children.length>16) term.removeChild(term.firstChild);
+    progress=Math.min(99, progress + Math.random()*1.8);
+    document.getElementById('bar').style.width=progress+'%';
+    document.getElementById('pct').textContent=Math.floor(progress)+'% COMPLETED';
+    document.getElementById('pps').textContent=Math.floor(Math.random()*90000+30000)+' PACKETS/S';
+    document.getElementById('timer').textContent=sec+'s / '+document.getElementById('durasi').value+'s';
+    if(progress>80) document.body.classList.add('glitch');
+    if(sec >= parseInt(document.getElementById('durasi').value)){
+      stopAttack();
+      term.innerHTML += `<div class="green"><b>[✓] ATTACK FINISHED - TARGET DOWN ( BY BRAM )</b></div>`;
     }
-    document.getElementById('statRequests').textContent = currentStats.requests;
-    document.getElementById('statSuccess').textContent = currentStats.success;
-    document.getElementById('statFailed').textContent = currentStats.failed;
+  }, 300);
 }
-
-function log(message) {
-    const logEl = document.getElementById('statusLog');
-    const timestamp = new Date().toLocaleTimeString();
-    logEl.textContent += '\n[' + timestamp + '] ' + message;
-    logEl.scrollTop = logEl.scrollHeight;
+function stopAttack(){
+  running=false; clearInterval(interval);
+  document.body.classList.remove('glitch');
+  document.getElementById('btn').style.display='block';
+  document.getElementById('btn').textContent='▶ START ATTACK LAGI';
+  document.getElementById('stopBtn').style.display='none';
+  document.getElementById('warning').style.display='none';
 }
-
-function getBaseUrl() {
-    return window.location.origin;
-}
-
-async function startAttack() {
-    const target = document.getElementById('target').value.trim();
-    const method = document.getElementById('method').value;
-    const duration = document.getElementById('duration').value || 30;
-    const threads = document.getElementById('threads').value || 20;
-    
-    if (!target) {
-        log('ERROR: Target URL required');
-        return;
-    }
-    
-    if (attackRunning) {
-        log('WARNING: Attack already running');
-        return;
-    }
-    
-    attackRunning = true;
-    currentStats = { requests: 0, success: 0, failed: 0 };
-    updateStats();
-    
-    const baseUrl = getBaseUrl();
-    const url = `${baseUrl}/api/ddos?target=${encodeURIComponent(target)}&duration=${duration}&method=${method}&threads=${threads}`;
-    
-    log(`🚀 LAUNCHING attack on ${target}`);
-    log(`   Method: ${method} | Duration: ${duration}s | Threads: ${threads}`);
-    log(`   Endpoint: ${url}`);
-    
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
-        log(`✅ Attack completed: ${data.requests} requests sent`);
-        log(`   Success: ${data.success} | Failed: ${data.failed}`);
-        log(`   Source: Vercel edge network (${data.note || 'multi-region'})`);
-        currentStats.requests = data.requests || 0;
-        currentStats.success = data.success || 0;
-        currentStats.failed = data.failed || 0;
-        updateStats();
-    } catch (error) {
-        log(`❌ Attack failed: ${error.message}`);
-    } finally {
-        attackRunning = false;
-    }
-}
-
-function stopAttack() {
-    if (attackRunning) {
-        attackRunning = false;
-        log('✖ Attack stopped by user');
-    } else {
-        log('ℹ️ No attack running to stop');
-    }
-}
-
-// Display base URL
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('baseUrl').textContent = 
-        '🚀 Vercel URL: ' + window.location.origin;
-    log('✅ Control panel loaded');
-    log(`📍 API endpoint: ${window.location.origin}/api/ddos`);
-});
 </script>
 </body>
 </html>
